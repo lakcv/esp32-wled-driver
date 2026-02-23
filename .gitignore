@@ -1,0 +1,60 @@
+# Arduino / ESP32 / PlatformIO .gitignore
+
+# ── Arduino IDE ────────────────────────────────────────────────────
+*.ino.elf
+*.ino.bin
+*.ino.hex
+*.ino.map
+
+# ── PlatformIO ─────────────────────────────────────────────────────
+.pio/
+.pioenvs/
+.piolibdeps/
+.vscode/
+*.orig
+
+# ── Build artifacts ────────────────────────────────────────────────
+build/
+dist/
+out/
+*.o
+*.a
+*.d
+
+# ── Libraries (managed by PlatformIO / Arduino Library Manager) ───
+lib/*/
+!lib/.gitkeep
+
+# ── macOS ──────────────────────────────────────────────────────────
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+
+# ── Windows ────────────────────────────────────────────────────────
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# ── Linux ──────────────────────────────────────────────────────────
+*~
+.directory
+
+# ── IDE / Editors ──────────────────────────────────────────────────
+.idea/
+*.swp
+*.swo
+*.sublime-project
+*.sublime-workspace
+*.code-workspace
+
+# ── Secrets / Credentials ──────────────────────────────────────────
+secrets.h
+credentials.h
+wifi_config.h
+
+# ── Logs ───────────────────────────────────────────────────────────
+*.log
