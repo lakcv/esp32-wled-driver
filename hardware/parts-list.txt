@@ -1,0 +1,34 @@
+ESP32 WS2815 WLED Controller — Parts List
+==========================================
+
+CORE COMPONENTS
+---------------
+1x  ESP32 DevKit V1 (ESP-WROOM-32, CP2102 or CH340)
+1x  WS2815 12V LED Strip (60 LEDs/m, choose your length)
+1x  12V Switching Power Supply (5A minimum)
+1x  4-Channel Logic Level Shifter (3.3V to 5V, BSS138)
+1x  Buck Converter Module (12V to 5V, LM2596 or similar)
+2x  470 Ohm Resistor (1/4W)
+2x  1000uF Electrolytic Capacitor (16V rating or higher)
+
+WIRING & CONNECTORS
+--------------------
+20x Jumper Wires (male-to-male, 20cm)
+10x Jumper Wires (male-to-female, 20cm)
+1x  Breadboard (400-tie or 830-tie)
+1x  DC Barrel Jack (5.5mm x 2.1mm, female)
+
+OPTIONAL
+--------
+1x  Project Enclosure / Box
+1x  Perfboard or Custom PCB
+1x  Heat Shrink Tubing (assorted)
+5x  WAGO Lever Connectors (3-way)
+1x  Microphone Module (for music-reactive effects)
+
+TOOLS
+-----
+1x  Multimeter
+1x  USB Cable (data-capable, not charge-only)
+1x  Wire Strippers
+1x  Soldering Iron (optional, for permanent build)

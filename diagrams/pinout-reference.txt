@@ -1,0 +1,125 @@
+ESP32 DevKit V1 — Pinout Reference
+====================================
+
+BOARD OVERVIEW (38-pin version)
+---------------------------------
+
+                ┌─────────────────────┐
+                │      [USB Port]     │
+                │     ESP32 DevKit    │
+                │       ┌─────┐       │
+                │       │ ESP │       │
+                │       │WROOM│       │
+                │       │ -32 │       │
+                │       └─────┘       │
+                │    [BOOT] [EN/RST]  │
+                └─────────────────────┘
+
+LEFT SIDE (top to bottom)        RIGHT SIDE (top to bottom)
+──────────────────────────        ──────────────────────────
+3V3   - 3.3V power output         GND   - Ground
+EN    - Enable / Reset             23    - GPIO23 (VSPI MOSI)
+GPIO36 - Input only (VP)           22    - GPIO22 (I2C SCL)
+GPIO39 - Input only (VN)           TX0   - GPIO1 (UART0 TX)
+GPIO34 - Input only                RX0   - GPIO3 (UART0 RX)
+GPIO35 - Input only                21    - GPIO21 (I2C SDA)
+GPIO32 - ADC1_CH4                  GND   - Ground
+GPIO33 - ADC1_CH5                  19    - GPIO19 (VSPI MISO)
+GPIO25 - ADC2_CH8, DAC1            18    - GPIO18 (VSPI SCK)
+GPIO26 - ADC2_CH9, DAC2            5     - GPIO5 (VSPI SS)
+GPIO27 - ADC2_CH7                  17    - GPIO17 (UART2 TX)
+GPIO14 - ADC2_CH6, HSPI SCK        16    - GPIO16 (UART2 RX)
+GPIO12 - ADC2_CH5, HSPI MISO       4     - GPIO4 (ADC2_CH0)
+GND   - Ground                     0     - GPIO0 (BOOT button)
+GPIO13 - ADC2_CH4, HSPI MOSI       2     - GPIO2 ← LED DATA (default WLED)
+GPIO9  - SD_DATA2                  15    - GPIO15 (HSPI SS)
+GPIO10 - SD_DATA3                  SD1   - SD_DATA1
+GPIO11 - SD_CMD                    SD0   - SD_DATA0
+5V    - 5V power input             CLK   - SD_CLK
+                                   GND   - Ground
+
+
+KEY PINS FOR THIS PROJECT
+--------------------------
+
+  GPIO2   Default LED data output pin for WLED
+          Connect to 470Ω resistor → Level Shifter LV1
+
+  5V      5V power input from buck converter
+          Do NOT connect 5V when powering via USB simultaneously
+
+  3V3     3.3V power output (50 mA max from this pin)
+          Connect to Level Shifter LV pin
+
+  GND     Ground (multiple GND pins available, all equivalent)
+          Connect to common ground with all other components
+
+  GPIO0   BOOT button — hold LOW during power-on to enter flash mode
+          Used when manual flashing is needed
+
+  EN      Enable / Reset pin — momentary LOW resets the ESP32
+          Connected to the EN/RST button on the board
+
+
+ALTERNATIVE DATA PINS
+----------------------
+
+  If GPIO2 causes issues (e.g., boot problems, WiFi interference), 
+  use one of these alternatives:
+
+  GPIO16  UART2 RX (free if UART2 not used) — good alternative
+  GPIO13  HSPI MOSI — works, but avoid if using SPI
+  GPIO17  UART2 TX — good general-purpose alternative
+  GPIO25  DAC1 — works, avoids boot constraints
+  GPIO26  DAC2 — works, avoids boot constraints
+
+  Avoid these pins for LED data:
+  GPIO0   - Affects boot mode (hold LOW = flash mode)
+  GPIO1   - UART0 TX (used during flashing/serial monitor)
+  GPIO3   - UART0 RX (used during flashing/serial monitor)
+  GPIO6-11 - Connected to internal flash memory — DO NOT USE
+  GPIO34,35,36,39 - Input only, cannot output data
+
+
+ADC PINS
+---------
+
+  ADC1 (reliable, can use with WiFi):
+    GPIO32, 33, 34, 35, 36, 39
+
+  ADC2 (conflicts with WiFi — avoid for analog readings):
+    GPIO0, 2, 4, 12, 13, 14, 15, 25, 26, 27
+
+
+I2C (default pins)
+------------------
+
+  SDA: GPIO21
+  SCL: GPIO22
+
+
+SPI (default VSPI pins)
+------------------------
+
+  MOSI: GPIO23
+  MISO: GPIO19
+  SCK:  GPIO18
+  SS:   GPIO5
+
+
+UART
+-----
+
+  UART0 (programming/debug):  TX=GPIO1,  RX=GPIO3
+  UART1 (flash — avoid):      TX=GPIO10, RX=GPIO9
+  UART2 (free to use):        TX=GPIO17, RX=GPIO16
+
+
+POWER PINS
+-----------
+
+  3V3   - Output: 3.3V (max ~300 mA total from LDO)
+  5V    - Input:  5V from USB or external regulator
+  GND   - Ground (connect all component grounds here)
+
+  WARNING: GPIO pins output 3.3V logic. Do NOT connect 5V to GPIO pins.

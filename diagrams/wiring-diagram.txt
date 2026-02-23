@@ -1,0 +1,110 @@
+ESP32 WS2815 WLED Controller — Wiring Diagram
+==============================================
+
+OVERVIEW
+--------
+This ASCII diagram shows all component connections for the project.
+
+
+FULL WIRING DIAGRAM
+-------------------
+
+  ╔══════════════╗
+  ║  12V 5A PSU  ║
+  ║  +12V ───────╫──────────────────────────────────┬──────────────┐
+  ║  GND  ───────╫─────────────────────────────┐    │              │
+  ╚══════════════╝                              │    │              │
+                                               │    │   ╔══════════╧═══╗
+                                               │    │   ║ 1000µF Cap   ║
+                                               │    │   ║  + → +12V    ║
+                                               │    │   ║  - → GND     ║
+                                               │    │   ╚══════════════╝
+                                               │    │
+  ╔═══════════════╗                            │    │
+  ║ Buck Converter║                            │    │
+  ║  IN+  ◄───────╫────────────────────────────┼────┘
+  ║  IN-  ◄───────╫────────────────────────────┘
+  ║  OUT+ (5V) ───╫──────┬──────────────────────────────────────┐
+  ║  OUT- (GND) ──╫──┐   │                                      │
+  ╚═══════════════╝  │   │                                      │
+                     │   │  ╔═══════════════╗                   │
+                     │   │  ║  ESP32 DevKit ║                   │
+                     │   └──╫─ 5V pin       ║                   │
+                     └──────╫─ GND pin      ║                   │
+                            ║  3.3V ────────╫──────────────┐    │
+                            ║  GPIO2 ───────╫──► [470Ω] ───╫──► LV1
+                            ╚═══════════════╝              │    │
+                                                           │    │
+  ╔════════════════════╗                                   │    │
+  ║  Level Shifter     ║                                   │    │
+  ║  LV  ◄─────────────╫───────────────────────────────────┘    │
+  ║  HV  ◄─────────────╫────────────────────────────────────────┘
+  ║  GND ◄─────────────╫──── Common GND
+  ║  LV1 ◄── from 470Ω (GPIO2 data signal, 3.3V)
+  ║  HV1 ──────────────╫──► WS2815 DATA wire
+  ╚════════════════════╝
+
+  ╔════════════════════╗
+  ║  WS2815 LED Strip  ║
+  ║  +12V ◄────────────╫──── PSU +12V
+  ║  GND  ◄────────────╫──── Common GND
+  ║  DATA ◄────────────╫──── Level Shifter HV1
+  ║  BKUP ◄────────────╫──── DATA wire (or GND)
+  ╚════════════════════╝
+
+
+PIN-TO-PIN CONNECTION TABLE
+---------------------------
+
+  From                  To                      Notes
+  ─────────────────────────────────────────────────────────────────
+  PSU +12V              WS2815 +12V             LED power
+  PSU +12V              Buck IN+                ESP32 power source
+  PSU GND               WS2815 GND              Common ground
+  PSU GND               Buck IN-                Common ground
+  PSU +12V              Cap + terminal          Surge protection
+  PSU GND               Cap - terminal          Surge protection
+  Buck OUT+ (5V)        ESP32 5V pin            Power ESP32
+  Buck OUT+ (5V)        Level Shifter HV        High-side reference
+  Buck OUT- (GND)       ESP32 GND pin           Common ground
+  Buck OUT- (GND)       Level Shifter GND       Common ground
+  ESP32 3.3V            Level Shifter LV        Low-side reference
+  ESP32 GPIO2           470Ω Resistor leg 1     Data output
+  470Ω Resistor leg 2   Level Shifter LV1       Data signal (3.3V)
+  Level Shifter HV1     WS2815 DATA wire        Data signal (5V)
+  WS2815 BKUP wire      WS2815 DATA wire        Redundancy (or GND)
+
+
+WIRE COLOR REFERENCE (WS2815)
+------------------------------
+
+  Most WS2815 strips use these wire colors:
+  Red   = +12V power
+  Black = GND (some strips use white)
+  Green = Data input
+  Blue  = Backup data input
+
+  IMPORTANT: Wire colors vary by manufacturer!
+  Always verify with a multimeter before connecting power.
+
+
+LEVEL SHIFTER DETAIL
+--------------------
+
+  Low Voltage Side (3.3V)    High Voltage Side (5V)
+  ─────────────────────────  ─────────────────────────
+  LV ◄── ESP32 3.3V          HV ◄── Buck 5V output
+  GND ◄── Common GND         GND ◄── Common GND
+  LV1 ◄── 470Ω ◄── GPIO2    HV1 ──► WS2815 DATA
+  LV2 (unused)               HV2 (unused)
+  LV3 (unused)               HV3 (unused)
+  LV4 (unused)               HV4 (unused)
+
+
+NOTES
+-----
+* All GND connections must be common (connected together)
+* Keep data wire (GPIO2 to DATA) as short as practical
+* The 470Ω resistor protects against signal reflections
+* The 1000µF capacitor protects against power-on current surges
+* Power injection at both ends recommended for strips > 2 meters
